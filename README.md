@@ -24,19 +24,15 @@ Pure HTML / CSS / JavaScript on a `<canvas>`. The track is a closed
 Catmull-Rom loop; AI karts steer toward a look-ahead point on the centreline
 with per-driver skill variation, and lap/position tracking uses progress
 along the centreline samples. Everything is drawn procedurally — no image
-or audio assets.
+or audio assets, and the page makes no network requests.
 
 ## Repository layout
 
+- `main.ts` — hand-in program: copies `game/` and `screenshots/` to the
+  output directory and writes `dossier.json` (Node 22, standard library only).
+  Local check: `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`
+- `vendor/makefun-game.ts` — the make.fun kit library, unmodified
 - `game/index.html` — the complete game (single file)
-- `screenshots/` — gameplay captures (start grid, mid-race, boost, finish)
-
-## Submission TODO (make.fun kart racer bounty)
-
-- [ ] Download the official platform kit after logging in to make.fun and add
-      the unmodified `vendor/makefun-game.ts` (plus `main.ts` if the kit
-      requires it). **This file is intentionally not included or faked here —
-      it must come from the platform kit.**
-- [ ] Push this folder as a public GitHub repository.
-- [ ] Submit the repository commit on the bounty page, with the screenshots
-      in `screenshots/` and the agent transcript if the brief asks for it.
+- `screenshots/` — gameplay captures (start grid, mid-race, boost, finish);
+  the first by name is the cover
+- `LICENSE` — MIT
